@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANOUAR & WASSIM PROJECT 2026</title>
+    <!-- تحميل Tailwind و Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary-yellow: #FFD700;
+            --dark-bg: #0A0A0A;
+            --card-bg: #141414;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--dark-bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .tech-font { font-family: 'Orbitron', sans-serif; }
+
+        /* مظهر البطاقة المحسنة كما في الصورة 2 */
+        .hero-card {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        /* زوايا نيون */
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 40px; height: 40px;
+            border-top: 3px solid var(--primary-yellow);
+            border-left: 3px solid var(--primary-yellow);
+            border-top-left-radius: 32px;
+        }
+
+        .btn-main {
+            background-color: var(--primary-yellow);
+            color: black;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-main:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .option-btn {
+            background: #1f1f1f;
+            border: 1px solid #333;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .option-btn.active {
+            border-color: var(--primary-yellow);
+            background-color: rgba(255, 215, 0, 0.1);
+            color: var(--primary-yellow);
+            box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.05);
+        }
+
+        .progress-line {
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            box-shadow: 0 0 10px var(--primary-yellow);
+            transition: width 0.4s ease;
+        }
+
+        .section-header {
+            color: var(--primary-yellow);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 8px;
+        }
+
+        input, textarea {
+            background: rgba(255,255,255,0.05) !important;
+            border: 1px solid #333 !important;
+            color: white !important;
+            padding: 12px;
+            border-radius: 12px;
+            width: 100%;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-yellow) !important;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الرئيسية المحدثة (الصورة 2) -->
+    <div id="welcome-screen" class="min-h-screen flex items-center justify-center p-6">
+        <div class="hero-card w-full max-w-sm p-10 text-center">
+            
+            <div class="inline-flex items-center justify-center p-5 bg-[#000] rounded-3xl mb-8 border border-yellow-500/20 shadow-xl">
+                <i data-lucide="radiation" class="w-14 h-14 text-[#FFD700]"></i>
+            </div>
+            
+            <h1 class="tech-font text-2xl font-black mb-1 leading-tight tracking-tight">
+                ANGIOSCANNER <br> <span class="text-[#FFD700]">& GÉRIATRIE</span>
+            </h1>
+            
+            <p class="text-gray-500 text-[9px] uppercase tracking-[0.4em] mb-10 font-bold">
+                Anouar & Wassim Edition 2026
+            </p>
+
+            <button onclick="startSurvey()" class="btn-main w-full py-4 rounded-2xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-3">
+                COMMENCER <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+            </button>
+
+            <div class="mt-12 flex justify-center gap-8">
+                <a href="https://www.instagram.com/anouar_nouar17b?utm_source=qr" target="_blank" class="flex flex-col items-center gap-2">
+                    <div class="p-3 bg-white/5 rounded-2xl hover:bg-yellow-500/10 transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                    <span class="text-[8px] font-bold text-gray-600">INSTAGRAM</span>
+                </a>
+                <a href="mailto:anwarbellatrache1@gmail.com" class="flex flex-col items-center gap-2">
+                    <div class="p-3 bg-white/5 rounded-2xl hover:bg-yellow-500/10 transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                    <span class="text-[8px] font-bold text-gray-600">EMAIL</span>
+                </a>
+            </div>
+
+            <p class="mt-10 text-[7px] text-gray-700 tracking-[0.3em] font-bold uppercase">Scientific Research Protocol v2.0</p>
+        </div>
+    </div>
+
+    <!-- واجهة الأسئلة الـ 25 كاملة -->
+    <div id="survey-screen" class="hidden pb-20">
+        <header class="bg-[#050505] border-b border-white/5 sticky top-0 z-50 p-5 flex justify-between items-center backdrop-blur-lg">
+            <div class="flex items-center gap-3">
+                <i data-lucide="radiation" class="text-[#FFD700] w-5 h-5"></i>
+                <span class="tech-font text-[9px] font-black tracking-widest text-white">ANOUAR & WASSIM PROJECT</span>
+            </div>
+            <div class="bg-yellow-500/10 border border-yellow-500/30 px-3 py-1 rounded-full">
+                <span id="progress-text" class="text-[10px] text-[#FFD700] font-black">0/25</span>
+            </div>
+        </header>
+        <div class="fixed top-[61px] left-0 w-full h-[2px] bg-gray-900 z-50">
+            <div id="progress-fill" class="progress-line w-0"></div>
+        </div>
+
+        <main class="max-w-xl mx-auto p-6 space-y-8">
+            
+            <!-- القسم الأول -->
+            <section>
+                <div class="section-header tech-font">I. Informations professionnelles</div>
+                <div class="space-y-6">
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">1. Sexe :</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q1')" class="option-btn">Masculin</button><button onclick="sel(this, 'q1')" class="option-btn">Féminin</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">2. Tranche d'âge :</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="sel(this, 'q2')" class="option-btn">20–30</button><button onclick="sel(this, 'q2')" class="option-btn">31–40</button>
+                            <button onclick="sel(this, 'q2')" class="option-btn">41–50</button><button onclick="sel(this, 'q2')" class="option-btn">>50</button>
+                        </div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">3. Années d'expérience :</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="sel(this, 'q3')" class="option-btn"><5 ans</button><button onclick="sel(this, 'q3')" class="option-btn">5–10 ans</button>
+                            <button onclick="sel(this, 'q3')" class="option-btn">11–20 ans</button><button onclick="sel(this, 'q3')" class="option-btn">>20 ans</button>
+                        </div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">4. Grade :</p>
+                        <div class="space-y-3">
+                            <button onclick="sel(this, 'q4')" class="option-btn">MIMSP</button>
+                            <button onclick="sel(this, 'q4')" class="option-btn">MIM spécialiste</button>
+                            <input type="text" placeholder="Autre grade..." class="text-xs">
+                        </div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">5. Type d'établissement :</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q5')" class="option-btn">Hôpital public</button><button onclick="sel(this, 'q5')" class="option-btn">Clinique privée</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثاني -->
+            <section>
+                <div class="section-header tech-font">II. Expérience en angioscanner thoracique</div>
+                <div class="space-y-6">
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">6. Réalisez‑vous régulièrement des angioscanners ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q6')" class="option-btn">Oui</button><button onclick="sel(this, 'q6')" class="option-btn">Non</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">7. Nombre d’examens par mois :</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="sel(this, 'q7')" class="option-btn">0–5</button><button onclick="sel(this, 'q7')" class="option-btn">6–10</button>
+                            <button onclick="sel(this, 'q7')" class="option-btn">11–20</button><button onclick="sel(this, 'q7')" class="option-btn">>20</button>
+                        </div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">8. Examen de première intention pour l'EP ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q8')" class="option-btn">Oui</button><button onclick="sel(this, 'q8')" class="option-btn">Non</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">9. Maîtrisez‑vous le protocole technique ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q9')" class="option-btn">Oui</button><button onclick="sel(this, 'q9')" class="option-btn">Non</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">10. Disposez‑vous d’un injecteur automatique ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q10')" class="option-btn">Oui</button><button onclick="sel(this, 'q10')" class="option-btn">Non</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثالث -->
+            <section>
+                <div class="section-header tech-font">III. Prise en charge des patients âgés</div>
+                <div class="space-y-6">
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">11. Recevez‑vous fréquemment des patients >65 ans ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q11')" class="option-btn">Oui</button><button onclick="sel(this, 'q11')" class="option-btn">Non</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">12. Les patients âgés présentent‑ils plus de difficultés ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q12')" class="option-btn">Oui</button><button onclick="sel(this, 'q12')" class="option-btn">Non</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">13. Principales difficultés (Plusieurs choix) :</p>
+                        <div class="space-y-3">
+                            <button onclick="multi(this, 'q13')" class="option-btn">Difficulté de communication</button>
+                            <button onclick="multi(this, 'q13')" class="option-btn">Difficulté de compréhension</button>
+                            <button onclick="multi(this, 'q13')" class="option-btn">Agitation ou anxiété</button>
+                            <button onclick="multi(this, 'q13')" class="option-btn">Difficulté de positionnement</button>
+                            <input type="text" placeholder="Autres : __________" class="text-xs">
+                        </div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">14. Adaptez‑vous votre explication de l'examen ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q14')" class="option-btn">Oui</button><button onclick="sel(this, 'q14')" class="option-btn">Non</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">15. Techniques utilisées pour faciliter la communication :</p>
+                        <div class="space-y-3">
+                            <button onclick="multi(this, 'q15')" class="option-btn">Parler lentement</button>
+                            <button onclick="multi(this, 'q15')" class="option-btn">Utiliser des gestes</button>
+                            <button onclick="multi(this, 'q15')" class="option-btn">Répéter les consignes</button>
+                            <button onclick="multi(this, 'q15')" class="option-btn">Impliquer un accompagnant</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الرابع -->
+            <section>
+                <div class="section-header tech-font">IV. Communication gériatrique</div>
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="bg-[#111] p-4 rounded-xl flex items-center justify-between border border-white/5">
+                        <span class="text-xs font-bold w-2/3">16. Influence la qualité de l'examen ?</span>
+                        <div class="flex gap-2"><button onclick="sel(this, 'q16')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">OUI</button><button onclick="sel(this, 'q16')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">NON</button></div>
+                    </div>
+                    <div class="bg-[#111] p-4 rounded-xl flex items-center justify-between border border-white/5">
+                        <span class="text-xs font-bold w-2/3">17. Cause des artéfacts ?</span>
+                        <div class="flex gap-2"><button onclick="sel(this, 'q17')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">OUI</button><button onclick="sel(this, 'q17')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">NON</button></div>
+                    </div>
+                    <div class="bg-[#111] p-4 rounded-xl flex items-center justify-between border border-white/5">
+                        <span class="text-xs font-bold w-2/3">18. Prenez-vous plus de temps avec les patients âgés ?</span>
+                        <div class="flex gap-2"><button onclick="sel(this, 'q18')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">OUI</button><button onclick="sel(this, 'q18')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">NON</button></div>
+                    </div>
+                    <div class="bg-[#111] p-4 rounded-xl flex items-center justify-between border border-white/5">
+                        <span class="text-xs font-bold w-2/3">19. Accompagnant améliore coopération ?</span>
+                        <div class="flex gap-2"><button onclick="sel(this, 'q19')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">OUI</button><button onclick="sel(this, 'q19')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">NON</button></div>
+                    </div>
+                    <div class="bg-[#111] p-4 rounded-xl flex items-center justify-between border border-white/5">
+                        <span class="text-xs font-bold w-2/3">20. Formation reçue en gériatrie ?</span>
+                        <div class="flex gap-2"><button onclick="sel(this, 'q20')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">OUI</button><button onclick="sel(this, 'q20')" class="px-3 py-2 rounded-lg bg-black text-[10px] font-bold border border-white/10">NON</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الخامس -->
+            <section>
+                <div class="section-header tech-font">V. Qualité de l’examen et rôle du MIM</div>
+                <div class="space-y-6">
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">21. Le manipulateur joue‑t‑il un rôle essentiel ?</p>
+                        <div class="flex gap-3"><button onclick="sel(this, 'q21')" class="option-btn">Oui</button><button onclick="sel(this, 'q21')" class="option-btn">Non</button></div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">22. Facteurs influençant la qualité (Plusieurs choix) :</p>
+                        <div class="space-y-3">
+                            <button onclick="multi(this, 'q22')" class="option-btn">Préparation du patient</button>
+                            <button onclick="multi(this, 'q22')" class="option-btn">Choix du protocole</button>
+                            <button onclick="multi(this, 'q22')" class="option-btn">Communication</button>
+                            <button onclick="multi(this, 'q22')" class="option-btn">Expérience du manipulateur</button>
+                            <button onclick="multi(this, 'q22')" class="option-btn">Qualité de l’équipement</button>
+                        </div>
+                    </div>
+                    <div class="card bg-[#111] p-5 rounded-2xl border border-white/5">
+                        <p class="text-sm font-bold mb-4">23. Trouvez‑vous des solutions face aux difficultés ?</p>
+                        <div class="flex gap-3
